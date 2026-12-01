@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StartupProcure</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2724%27%20fill%3D%27%2314305a%27/%3E%3Cg%20transform%3D%27translate%2818%2018%29%20scale%282.7%29%27%20fill%3D%27none%27%20stroke%3D%27%23f4a340%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M4.5%2016.5c-1.5%201.26-2%205-2%205s3.74-.5%205-2c.71-.84.7-2.13-.09-2.91a2.18%202.18%200%200%200-2.91-.09z%22/%3E%3Cpath%20d%3D%22M12%2015l-3-3a22%2022%200%200%201%202-3.95A12.88%2012.88%200%200%201%2022%202c0%202.72-.78%207.5-6%2011a22.35%2022.35%200%200%201-4%202z%22/%3E%3Cpath%20d%3D%22M9%2012H4s.55-3.03%202-4c1.62-1.08%205%200%205%200%22/%3E%3Cpath%20d%3D%22M12%2015v5s3.03-.55%204-2c1.08-1.62%200-5%200-5%22/%3E%3C/g%3E%3C/svg%3E">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{--navy:#1e3a5f;--navy2:#2a4b78;--ink:#1f2a44;--muted:#5b6577;--accent:#e8710a;--accent-soft:#fff1e2;
+ --green:#1b7f3b;--green-soft:#e4f5ea;--red:#b3261e;--red-soft:#fdeceb;--bg:#f4f6fa;--line:#dde3ee;--radius:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6,p{margin:0}
+button{font:inherit;cursor:pointer}
+.ic{width:19px;height:19px;flex-shrink:0}
+
+/* ---------- login page ---------- */
+#login{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr}
+.hero{background:linear-gradient(160deg,#1e3a5f 0,#142a47 100%);color:#fff;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between}
+.brandrow{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
+.logo{width:42px;height:42px;border-radius:12px;background:#ffffff1a;display:grid;place-items:center}
+.logo svg{width:24px;height:24px}
+.hero h1{font-size:38px;line-height:1.15;letter-spacing:-.5px;margin-bottom:14px;max-width:460px}
+.hero h1 span{color:#f4a340}
+.hero p.lead{color:#cfd9ea;font-size:16px;line-height:1.55;max-width:460px}
+.loop-mini{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap}
+.loop-mini div{background:#ffffff14;border:1px solid #ffffff22;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600}
+.loop-mini div i{font-style:normal;color:#f4a340;margin-right:6px}
+.hero small{color:#9fb2d1;font-size:12.5px}
+.formside{display:flex;align-items:center;justify-content:center;padding:32px;background:#fff}
+.formbox{width:100%;max-width:410px}
+.formbox h2{font-size:26px;letter-spacing:-.3px}
+.formbox .sub{color:var(--muted);font-size:14px;margin:4px 0 22px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#eef1f8;border-radius:12px;padding:4px;margin-bottom:20px}
+.seg button{border:0;background:none;padding:11px 8px;border-radius:9px;font-weight:600;font-size:14px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(30,58,95,.12)}
+label.f{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+.inp{width:100%;border:1.5px solid #cfd6e4;border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.inp:focus{outline:0;border-color:var(--navy2);box-shadow:0 0 0 3px #2a4b7822}
+.pwrow{position:relative}.pwrow button{position:absolute;right:8px;top:7px;border:0;background:none;color:var(--navy2);font-size:13px;font-weight:600;padding:5px 8px}
+.err{display:none;background:var(--red-soft);color:var(--red);border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:14px}
+.btn-x{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:10px 16px;font-weight:600;font-size:14px;white-space:nowrap;transition:.15s}
+.btn-x.pri{background:var(--navy);color:#fff}.btn-x.pri:hover{background:var(--navy2)}
+.btn-x.acc{background:var(--accent);color:#fff}.btn-x.acc:hover{filter:brightness(.95)}
+.btn-x.ghost{background:#eef1f8;color:var(--navy)}.btn-x.ghost:hover{background:#e3e8f3}
+.btn-x.sm{padding:6px 12px;font-size:13px}
+.btn-x.wide{width:100%;padding:13px;font-size:15px;margin-top:20px}
+.demo{margin-top:22px;border:1px dashed #cfd6e4;border-radius:12px;padding:12px 14px;font-size:13px;color:var(--muted)}
+.demo b{color:var(--ink)}
+.demo .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.demo .chips button{border:1px solid #cfd6e4;background:#fff;border-radius:20px;padding:4px 11px;font-size:12.5px;color:var(--navy)}
+.demo .chips button:hover{background:var(--accent-soft);border-color:var(--accent)}
+
+/* ---------- site shell ---------- */
+#site{display:none;min-height:100vh}
+.app{display:flex;min-height:100vh}
+.side{width:230px;background:var(--navy);color:#fff;padding:20px 0;flex-shrink:0;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.side .brandrow{padding:0 18px 4px;font-size:18px}
+.side .brandrow .logo{width:34px;height:34px;border-radius:10px}.side .brandrow .logo svg{width:20px;height:20px}
+.side small.code{padding:0 18px;color:#f4a340;display:block;margin:2px 0 18px;font-size:11px}
+.side nav a{display:flex;align-items:center;gap:12px;padding:11px 18px;color:#cfd9ea;text-decoration:none;cursor:pointer;font-size:14.5px;border-left:4px solid transparent}
+.side nav a:hover{background:#ffffff10}
+.side nav a.on{background:var(--navy2);color:#fff;border-left-color:var(--accent)}
+.side nav .dot{margin-left:auto;background:var(--accent);border-radius:20px;font-size:11px;font-weight:700;padding:1px 8px}
+.side .foot{margin-top:auto;padding:14px 18px;border-top:1px solid #ffffff1f;font-size:12px;color:#9fb2d1}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:12px 28px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.top h3{font-size:19px}.top p{font-size:13px;color:var(--muted);margin-top:1px}
+.user{display:flex;align-items:center;gap:12px}
+.who{display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;background:var(--navy2)}
+.avatar.org{background:var(--accent)}
+.who b{font-size:13.5px;display:block;line-height:1.2}.who small{font-size:12px;color:var(--muted)}
+.content{padding:24px 28px 40px;max-width:1120px;width:100%}
+
+/* ---------- components ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stat b{font-size:28px;color:var(--navy);display:block;line-height:1.1}.stat span{font-size:13px;color:var(--muted)}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+.box h5{font-size:16px;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.ch{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.ch h6{font-size:16px;margin:8px 0 6px;line-height:1.3}
+.meta{font-size:13px;color:var(--muted);margin:3px 0}
+.chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;background:#eef1f8;color:var(--navy)}
+.chip.g{background:var(--green-soft);color:var(--green)}.chip.r{background:var(--red-soft);color:var(--red)}.chip.o{background:var(--accent-soft);color:#b35d06}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.steps div{text-align:center;padding:14px 8px;border-radius:10px;background:#e8ecf4;color:var(--muted);font-size:13px;font-weight:600}
+.steps div b{display:block;font-size:24px;color:var(--navy)}
+.steps div.on{background:var(--green);color:#fff}.steps div.on b{color:#fff}
+.act{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.act:last-child{border:0}
+.act:before{content:"•";color:var(--accent);margin-right:8px;font-weight:700}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{border:1.5px solid var(--line);background:#fff;border-radius:30px;padding:7px 14px;font-size:13.5px}
+.pill.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tablewrap{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse}
+table.t th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);text-align:left;padding:10px;border-bottom:2px solid var(--line);white-space:nowrap}
+table.t td{padding:12px 10px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+table.t tr:last-child td{border:0}
+table.t tr.off td{background:#fafbfd;color:#7b8498}
+.rk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--accent-soft);color:#b35d06}
+.scorecell{display:flex;align-items:center;gap:10px;min-width:150px}
+.bar{flex:1;height:7px;background:#e8ecf4;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.checks{padding:0;margin:0}
+.checks li{list-style:none;display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14px;border-bottom:1px solid var(--line)}.checks li:last-child{border:0}
+.tick{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--green-soft);color:var(--green)}.tick.no{background:var(--red-soft);color:var(--red)}.tick .ic{width:13px;height:13px;stroke-width:3}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:14px}
+.po{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}.po:last-child{border:0}.po .grow{flex:1;min-width:0}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+
+/* ---------- modal & toast ---------- */
+.mask{position:fixed;inset:0;background:#0b1730a8;display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.mask.show{display:flex}
+.sheet{background:#fff;border-radius:16px;width:100%;max-width:500px;padding:24px;max-height:92vh;overflow:auto}
+.sheet h4{font-size:20px;margin-bottom:2px}.sheet .sub{color:var(--muted);font-size:13.5px}
+.sheet .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.kpi-big{font-size:44px;font-weight:800;text-align:center;margin-top:8px;color:var(--navy)}
+.hint{text-align:center;font-size:13.5px;font-weight:600}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--green);color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;z-index:80}
+.toast.show{opacity:1;transform:none}
+
+@media(max-width:900px){
+ #login{grid-template-columns:1fr}.hero{padding:30px 24px}.hero h1{font-size:28px}.loop-mini{display:none}
+ .app{flex-direction:column}
+ .side{width:auto;height:auto;position:static;flex-direction:row;align-items:center;overflow-x:auto;padding:8px}
+ .side .brandrow,.side small.code,.side .foot{display:none}
+ .side nav{display:flex}.side nav a{border-left:0;white-space:nowrap;border-radius:8px;padding:9px 14px}
+ .top{padding:12px 16px}.content{padding:18px 16px 40px}
+ .steps{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN PAGE ================= -->
+<div id="login">
+ <section class="hero">
+  <div class="brandrow"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#f4a340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>StartupProcure</div>
+  <div>
+   <h1>Public buying that <span>opens its doors</span> to startups.</h1>
+   <p class="lead">Departments post real problems. Eligible startups are ranked on a transparent score, prove their solution in a capped pilot, and win a purchase order when the KPI is met.</p>
+   <div class="loop-mini"><div><i>1</i>Identify</div><div><i>2</i>Pilot</div><div><i>3</i>Procure</div><div><i>4</i>Scale</div></div>
+  </div>
+ </section>
+
+ <section class="formside">
+  <div class="formbox">
+   <h2>Welcome back</h2>
+   <p class="sub">Sign in to continue to your workspace.</p>
+   <div class="seg" id="seg">
+    <button id="tabDept" class="on" onclick="setTab('dept')"></button>
+    <button id="tabStartup" onclick="setTab('startup')"></button>
+   </div>
+   <label class="f" for="em" id="emLbl">Official email</label>
+   <input class="inp" id="em" type="email" autocomplete="username" placeholder="name@department.gov.in" onkeydown="if(event.key==='Enter')doLogin()">
+   <label class="f" for="pw">Password</label>
+   <div class="pwrow"><input class="inp" id="pw" type="password" autocomplete="current-password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()"><button type="button" onclick="togglePw()" id="pwBtn">Show</button></div>
+   <div class="err" id="err"></div>
+   <button class="btn-x pri wide" id="goBtn" onclick="doLogin()">Sign in</button>
+   <div class="demo" id="demo"></div>
+  </div>
+ </section>
+</div>
+
+<!-- ================= SITE ================= -->
+<div id="site">
+ <div class="app">
+  <aside class="side">
+   <div class="brandrow"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#f4a340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>StartupProcure</div>
+   <div style="height:16px"></div>
+   <nav id="nav"></nav>
+  </aside>
+  <div class="main">
+   <div class="top">
+    <div><h3 id="title">Dashboard</h3><p id="sub"></p></div>
+    <div class="user">
+     <div class="who"><div class="avatar" id="av"></div><div><b id="uName"></b><small id="uRole"></small></div></div>
+     <button class="btn-x ghost sm" onclick="resetData()">Reset demo</button>
+     <button class="btn-x pri sm" onclick="logout()">Log out</button>
+    </div>
+   </div>
+   <div class="content" id="view"></div>
+  </div>
+ </div>
+</div>
+
+<div class="mask" id="mask" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={
+ home:'<path d="M3 11l9-8 9 8"/><path d="M5 9.5V20h14V9.5"/>',
+ flag:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+ users:'<path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9.5" cy="7.5" r="3"/><path d="M21 19v-1a4 4 0 0 0-3-3.9"/><path d="M16 4.2a3 3 0 0 1 0 5.6"/>',
+ flask:'<path d="M9 3h6"/><path d="M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7.5 15h9"/>',
+ receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6"/><path d="M9 12h6"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7"/>',x:'<path d="M6 6l12 12"/><path d="M18 6L6 18"/>',
+ shield:'<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ rocket:'<path d="M5 15c-1.5 1.2-2 4-2 6 2 0 4.8-.5 6-2"/><path d="M12 15l-3-3a22 22 0 0 1 2-4c2-3.5 5.500-5 9-5 0 3.500-1.500 7-5 9a22 22 0 0 1-4 2z"/><circle cx="15" cy="9" r="1"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+
+/* ---------- data ---------- */
+const STARTUPS=[
+ {id:1,name:"AquaSense Labs",sector:"Water",dpiit:true,age:3,turn:4,track:70,scale:85,email:"aquasense@startup.in"},
+ {id:2,name:"PipeGuard AI",sector:"Water",dpiit:true,age:5,turn:12,track:80,scale:80,email:"pipeguard@startup.in"},
+ {id:3,name:"HydroNext",sector:"Energy",dpiit:true,age:2,turn:2,track:60,scale:70,email:"hydronext@startup.in"},
+ {id:4,name:"OldVendor Pvt Ltd",sector:"Water",dpiit:false,age:18,turn:250,track:95,scale:90,email:"oldvendor@startup.in"},
+ {id:5,name:"MediTrack",sector:"Health",dpiit:true,age:4,turn:8,track:65,scale:75,email:"meditrack@startup.in"}
+];
+const OFFICER={email:"officer@urbanwater.gov.in",pw:"officer123"};
+const STARTUP_PW="startup123";
+const seed=()=>({
+ challenges:[
+  {id:1,title:"Smart water-leak detection for city pipelines",dept:"Urban Water Board",sector:"Water",budget:10,kpiTarget:"Cut leakage by 15%"},
+  {id:2,title:"Patient queue management for district hospitals",dept:"Health Department",sector:"Health",budget:8,kpiTarget:"Reduce wait time by 20%"}],
+ apps:[{id:1,cid:1,sid:1,quote:8,status:"applied"},{id:2,cid:1,sid:2,quote:9,status:"applied"},{id:3,cid:1,sid:3,quote:6,status:"applied"},{id:4,cid:1,sid:4,quote:7,status:"applied"}],
+ orders:[],cases:[],log:["Demo data loaded"]
+});
+let mem=null;
+function load(){try{const v=JSON.parse(localStorage.getItem('sp_state3'));if(v)return v}catch(e){}return mem||seed()}
+function save(){mem=S;try{localStorage.setItem('sp_state3',JSON.stringify(S))}catch(e){}}
+let S=load(),role=null,view='dash',selCh=null,tab='dept';
+try{role=sessionStorage.getItem('sp_role3')}catch(e){}
+const sOf=id=>STARTUPS.find(s=>s.id==id),cOf=id=>S.challenges.find(c=>c.id==id);
+const isDept=()=>role==='dept';
+const logit=m=>{S.log.unshift(m);S.log=S.log.slice(0,6)};
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+const initials=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+
+/* ---------- rules ---------- */
+const eligible=s=>s.dpiit&&s.age<=10&&s.turn<=100;
+const reason=s=>!s.dpiit?'Not DPIIT-recognised':s.age>10?'Older than 10 years':s.turn>100?'Turnover above ₹100 cr':'';
+function score(a){const s=sOf(a.sid),c=cOf(a.cid);const fit=s.sector===c.sector?90:55,price=Math.min(100,(c.budget/a.quote)*70);return +(0.4*fit+0.2*s.track+0.2*price+0.2*s.scale).toFixed(1)}
+const ranked=cid=>S.apps.filter(a=>a.cid==cid&&eligible(sOf(a.sid))).map(a=>({...a,sc:score(a)})).sort((x,y)=>y.sc-x.sc);
+const stageOf=st=>({applied:0,shortlisted:1,piloting:1,ordered:2,scaled:3,closed:1}[st]);
+const statusChip=s=>{const m={applied:['Applied',''],shortlisted:['Shortlisted','o'],ordered:['Order issued','g'],scaled:['Scaled','g'],closed:['Pilot closed','r']}[s];return `<span class="chip ${m[1]}">${m[0]}</span>`};
+
+/* ---------- login ---------- */
+function setTab(t){
+ tab=t;
+ $('tabDept').className=t==='dept'?'on':'';$('tabStartup').className=t==='startup'?'on':'';
+ $('tabDept').innerHTML=ic('shield')+'Department officer';$('tabStartup').innerHTML=ic('rocket')+'Startup';
+ $('emLbl').textContent=t==='dept'?'Official email':'Startup email';
+ $('em').placeholder=t==='dept'?'name@department.gov.in':'name@startup.in';
+ $('goBtn').textContent=t==='dept'?'Sign in as officer':'Sign in as startup';
+ $('em').value='';$('pw').value='';$('err').style.display='none';
+ $('demo').innerHTML=t==='dept'
+  ?`<b>Demo officer login</b><div class="chips"><button onclick="fill('${OFFICER.email}','${OFFICER.pw}')">Fill officer credentials</button></div><div style="margin-top:6px">${OFFICER.email} · ${OFFICER.pw}</div>`
+  :`<b>Demo startup logins</b> (password: ${STARTUP_PW})<div class="chips">${STARTUPS.map(s=>`<button onclick="fill('${s.email}','${STARTUP_PW}')">${esc(s.name)}</button>`).join('')}</div>`;
+}
+function fill(e,p){$('em').value=e;$('pw').value=p;$('err').style.display='none'}
+function togglePw(){const i=$('pw');const show=i.type==='password';i.type=show?'text':'password';$('pwBtn').textContent=show?'Hide':'Show'}
+function fail(m){const e=$('err');e.textContent=m;e.style.display='block'}
+function doLogin(){
+ const em=$('em').value.trim().toLowerCase(),pw=$('pw').value;
+ if(!em||!pw)return fail('Please enter your email and password.');
+ if(tab==='dept'){
+  if(em!==OFFICER.email||pw!==OFFICER.pw)return fail('Incorrect officer email or password.');
+  start('dept');
+ }else{
+  const s=STARTUPS.find(x=>x.email===em);
+  if(!s||pw!==STARTUP_PW)return fail('Incorrect startup email or password.');
+  start(String(s.id));
+ }
+}
+function start(r){role=r;try{sessionStorage.setItem('sp_role3',r)}catch(e){};view='dash';enter()}
+function logout(){role=null;try{sessionStorage.removeItem('sp_role3')}catch(e){};$('site').style.display='none';$('login').style.display='grid';setTab('dept');window.scrollTo(0,0)}
+function enter(){
+ $('login').style.display='none';$('site').style.display='block';
+ const d=isDept();
+ $('av').textContent=d?'DO':initials(sOf(role).name);$('av').className='avatar'+(d?' org':'');
+ $('uName').textContent=d?'Department Officer':sOf(role).name;$('uRole').textContent=d?'Urban Water Board':'Startup account';
+ go(view);
+}
+
+/* ---------- navigation ---------- */
+const TITLES={dash:['Dashboard','Overview of your procurement activity'],chal:['Challenges','Problems posted by departments'],rank:['Applicants & Ranking','Eligibility check and weighted score'],pilot:['Pilots','Budget-capped trials with KPIs'],orders:['Orders & Scale','Purchase orders and shared case studies']};
+function go(v){
+ if(!isDept()&&(v==='rank'||v==='pilot'))v='chal';
+ view=v;
+ const items=[['dash','Dashboard','home'],['chal','Challenges','flag']];
+ if(isDept())items.push(['rank','Applicants & Ranking','users'],['pilot','Pilots','flask']);
+ items.push(['orders','Orders & Scale','receipt']);
+ const np=S.apps.filter(a=>a.status==='shortlisted').length;
+ $('nav').innerHTML=items.map(([k,l,i])=>`<a class="${k===v?'on':''}" onclick="go('${k}')">${ic(i)}${l}${k==='pilot'&&np?`<span class="dot">${np}</span>`:''}</a>`).join('');
+ $('title').textContent=TITLES[v][0];$('sub').textContent=TITLES[v][1];
+ ({dash,chal,rank,pilot,orders})[v]();
+ window.scrollTo(0,0);
+}
+
+/* ---------- views ---------- */
+function loopBox(){
+ const n=st=>S.apps.filter(a=>stageOf(a.status)===st).length;
+ return `<div class="box"><h5>Procurement loop</h5><div class="steps">${['Identify','Pilot','Procure','Scale'].map((l,i)=>`<div class="${n(i)?'on':''}"><b>${n(i)}</b>${l}</div>`).join('')}</div></div>`;
+}
+function dash(){
+ const act=`<div class="box"><h5>Recent activity</h5>${S.log.map(l=>`<div class="act">${esc(l)}</div>`).join('')}</div>`;
+ if(isDept()){
+  $('view').innerHTML=`<div class="stats">
+   <div class="stat"><b>${S.challenges.length}</b><span>Challenges posted</span></div>
+   <div class="stat"><b>${S.apps.length}</b><span>Startup applications</span></div>
+   <div class="stat"><b>${S.apps.filter(a=>a.status==='shortlisted').length}</b><span>In pilot stage</span></div>
+   <div class="stat"><b>${S.orders.length}</b><span>Purchase orders</span></div>
+   <div class="stat"><b>${S.cases.length}</b><span>Case studies shared</span></div></div>${loopBox()}${act}`;
+ }else{
+  const s=sOf(role),ok=eligible(s),mine=S.apps.filter(a=>a.sid==role);
+  const row=(g,t)=>`<li><span class="tick ${g?'':'no'}">${ic(g?'check':'x')}</span>${t}</li>`;
+  $('view').innerHTML=`<div class="box"><div class="spread"><h5 style="margin:0">Eligibility status</h5><span class="chip ${ok?'g':'r'}">${ok?'Eligible to apply':'Not eligible'}</span></div>
+   <ul class="checks" style="margin-top:8px">${row(s.dpiit,'DPIIT-recognised startup')}${row(s.age<=10,'Age '+s.age+' years (limit 10)')}${row(s.turn<=100,'Turnover ₹'+s.turn+' cr (limit ₹100 cr)')}</ul></div>
+   <div class="box"><h5>My applications</h5>${mine.length?mine.map(a=>`<div class="po"><div class="grow"><b>${esc(cOf(a.cid).title)}</b><div class="meta">${esc(cOf(a.cid).dept)} · quote ₹${a.quote} lakh</div></div>${statusChip(a.status)}</div>`).join(''):'<div class="empty">No applications yet. Open Challenges to apply.</div>'}</div>${act}`;
+ }
+}
+function chal(){
+ const head=isDept()?`<div class="spread" style="margin-bottom:16px"><p class="meta">Publish a problem and let eligible startups propose solutions.</p><button class="btn-x acc" onclick="postModal()">+ Post new challenge</button></div>`:'';
+ const cards=S.challenges.map(c=>{
+  const n=S.apps.filter(a=>a.cid==c.id).length,mine=!isDept()&&S.apps.find(a=>a.cid==c.id&&a.sid==role);
+  const act=isDept()?`<button class="btn-x pri sm" onclick="selCh=${c.id};go('rank')">View applicants</button>`:
+   mine?`${statusChip(mine.status)} <span class="meta">Quote ₹${mine.quote} lakh</span>`:`<button class="btn-x acc sm" onclick="applyModal(${c.id})">Apply</button>`;
+  return `<div class="ch"><div class="row"><span class="chip">${esc(c.sector)}</span><span class="chip o">₹${c.budget} lakh cap</span></div><h6>${esc(c.title)}</h6>
+   <p class="meta">${esc(c.dept)}</p><p class="meta">KPI target: ${esc(c.kpiTarget)}</p>
+   <div class="spread" style="margin-top:12px"><span class="meta">${n} applicant${n==1?'':'s'}</span><div class="row">${act}</div></div></div>`}).join('');
+ $('view').innerHTML=head+`<div class="grid2">${cards}</div>`;
+}
+function postModal(){
+ openModal(`<h4>Post a new challenge</h4><p class="sub">Describe the problem; startups will propose solutions.</p>
+  <label class="f">Title</label><input class="inp" id="f_t" placeholder="e.g. Air-quality sensors for schools">
+  <div class="two"><div><label class="f">Department</label><input class="inp" id="f_d" value="Urban Water Board"></div>
+  <div><label class="f">Sector</label><select class="inp" id="f_s"><option>Water</option><option>Health</option><option>Energy</option><option>Transport</option></select></div></div>
+  <div class="two"><div><label class="f">Budget cap (₹ lakh)</label><input class="inp" id="f_b" type="number" min="1" value="10"></div>
+  <div><label class="f">KPI target</label><input class="inp" id="f_k" value="Cut cost by 15%"></div></div>
+  <div class="actions"><button class="btn-x ghost" onclick="closeModal()">Cancel</button><button class="btn-x acc" onclick="addChal()">Publish challenge</button></div>`);
+}
+function addChal(){
+ const t=$('f_t').value.trim();if(!t)return toast('Enter a title');const b=+$('f_b').value;if(!(b>0))return toast('Enter a valid budget');
+ S.challenges.push({id:Date.now(),title:t,dept:$('f_d').value.trim()||'Department',sector:$('f_s').value,budget:b,kpiTarget:$('f_k').value.trim()||'—'});
+ logit('Challenge published: '+t);save();closeModal();toast('Challenge published');chal();
+}
+function applyModal(cid){
+ const c=cOf(cid),s=sOf(role);if(!eligible(s))return toast('Not eligible: '+reason(s));
+ openModal(`<h4>Apply to challenge</h4><p class="sub">${esc(c.title)}</p><p class="meta" style="margin-top:6px">Budget cap ₹${c.budget} lakh · KPI: ${esc(c.kpiTarget)}</p>
+  <label class="f">Your quote (₹ lakh)</label><input class="inp" id="q" type="number" min="1" placeholder="e.g. 8">
+  <div class="actions"><button class="btn-x ghost" onclick="closeModal()">Cancel</button><button class="btn-x acc" onclick="apply(${cid})">Submit application</button></div>`);
+}
+function apply(cid){
+ const q=+$('q').value;if(!(q>0))return toast('Enter your quote');
+ S.apps.push({id:Date.now(),cid,sid:+role,quote:q,status:'applied'});logit(sOf(role).name+' applied to "'+cOf(cid).title+'"');save();closeModal();toast('Application submitted');chal();
+}
+function rank(){
+ if(!selCh||!cOf(selCh))selCh=S.challenges[0]&&S.challenges[0].id;
+ const pills=S.challenges.map(c=>`<button class="pill ${c.id==selCh?'on':''}" onclick="selCh=${c.id};rank()">${esc(c.title)}</button>`).join('');
+ const rk=ranked(selCh);
+ const items=S.apps.filter(a=>a.cid==selCh).map(a=>{const s=sOf(a.sid),ok=eligible(s),pos=rk.findIndex(r=>r.id==a.id)+1;return{a,s,ok,pos,sc:ok?rk[pos-1].sc:0}}).sort((x,y)=>(x.ok?x.pos:99)-(y.ok?y.pos:99));
+ const rows=items.map(({a,s,ok,pos,sc})=>{
+  const btn=ok&&pos<=3&&a.status==='applied'?`<button class="btn-x pri sm" onclick="shortlist(${a.id})">Shortlist for pilot</button>`:statusChip(a.status);
+  return `<tr class="${ok?'':'off'}"><td>${ok?`<div class="rk">${pos}</div>`:'–'}</td><td><b>${esc(s.name)}</b><div class="meta">${s.age} yrs · ₹${s.turn} cr turnover</div></td><td>${s.sector}</td><td>₹${a.quote} lakh</td>
+   <td>${ok?'<span class="chip g">Eligible</span>':`<span class="chip r">${reason(s)}</span>`}</td>
+   <td>${ok?`<div class="scorecell"><div class="bar"><i style="width:${sc}%"></i></div><b>${sc}</b></div>`:'–'}</td><td>${btn}</td></tr>`}).join('');
+ $('view').innerHTML=`<div class="pills">${pills}</div><div class="box"><p class="meta" style="margin-bottom:12px">Eligible = DPIIT-recognised, age ≤ 10 years, turnover ≤ ₹100 cr. Score = 40% sector fit + 20% track record + 20% price + 20% scalability. The top 3 can be shortlisted.</p>
+  <div class="tablewrap"><table class="t"><thead><tr><th>Rank</th><th>Startup</th><th>Sector</th><th>Quote</th><th>Eligibility</th><th>Score</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="7" class="empty">No applicants yet</td></tr>'}</tbody></table></div></div>`;
+}
+function shortlist(id){const a=S.apps.find(x=>x.id==id);a.status='shortlisted';logit(sOf(a.sid).name+' shortlisted for pilot');save();toast('Shortlisted for pilot');go('rank')}
+function pilot(){
+ const list=S.apps.filter(a=>a.status==='shortlisted'||(a.status==='closed'&&a.kpi!=null));
+ $('view').innerHTML=list.length?`<div class="grid2">${list.map(a=>{const c=cOf(a.cid),open=a.status==='shortlisted';
+  return `<div class="ch"><span class="chip ${open?'o':'r'}">${open?'Pilot running':'Closed · KPI '+a.kpi}</span><h6>${esc(sOf(a.sid).name)}</h6><p class="meta">${esc(c.title)}</p><p class="meta">Budget cap ₹${c.budget} lakh · Target: ${esc(c.kpiTarget)}</p>
+  <div style="margin-top:12px">${open?`<button class="btn-x acc sm" onclick="kpiModal(${a.id})">Record KPI result</button>`:'<span class="meta">Feedback sent to startup.</span>'}</div></div>`}).join('')}</div>`
+  :`<div class="box empty">No pilots yet. Shortlist startups from Applicants &amp; Ranking.</div>`;
+}
+function kpiModal(id){
+ const a=S.apps.find(x=>x.id==id);
+ openModal(`<h4>Record pilot result</h4><p class="sub">${esc(sOf(a.sid).name)} · ${esc(cOf(a.cid).title)}</p>
+  <div class="kpi-big" id="kv">75</div><div class="hint" id="kh"></div>
+  <input type="range" id="kr" min="0" max="100" value="75" oninput="kpiUpd()"><p class="meta" style="text-align:center">KPI score 0–100 · 70 or above earns a purchase order</p>
+  <div class="actions"><button class="btn-x ghost" onclick="closeModal()">Cancel</button><button class="btn-x pri" onclick="recordKpi(${id})">Record result</button></div>`);kpiUpd();
+}
+function kpiUpd(){const k=+$('kr').value;$('kv').textContent=k;const h=$('kh');h.textContent=k>=70?'Purchase order will be issued':'Pilot will close with feedback';h.style.color=k>=70?'var(--green)':'var(--red)'}
+function recordKpi(id){
+ const a=S.apps.find(x=>x.id==id),k=+$('kr').value;a.kpi=k;
+ if(k>=70){a.status='ordered';S.orders.push({id:Date.now(),aid:id,cid:a.cid,sid:a.sid,amount:a.quote,kpi:k});logit('Purchase order issued to '+sOf(a.sid).name+' (KPI '+k+')');toast('KPI '+k+': purchase order issued')}
+ else{a.status='closed';logit(sOf(a.sid).name+' pilot closed (KPI '+k+')');toast('KPI '+k+': pilot closed with feedback')}
+ save();closeModal();go('pilot');
+}
+function orders(){
+ const mine=S.orders.filter(o=>isDept()||o.sid==role);
+ const rows=mine.map(o=>{const done=S.cases.find(c=>c.oid==o.id);
+  const act=done?'<span class="chip g">Shared</span>':(isDept()?`<button class="btn-x pri sm" onclick="shareCase(${o.id})">Share case study</button>`:'<span class="chip o">Awaiting</span>');
+  return `<div class="po"><div class="grow"><b>PO-${String(o.id).slice(-5)} · ${esc(sOf(o.sid).name)}</b><div class="meta">${esc(cOf(o.cid).title)} · ₹${o.amount} lakh · KPI ${o.kpi}</div></div>${act}</div>`}).join('');
+ const cs=S.cases.map(c=>`<div class="ch"><span class="chip g">Case study</span><h6>${esc(c.title)}</h6><p class="meta">${esc(c.who)} · KPI ${c.kpi}</p><p class="meta">Now available to all departments</p></div>`).join('');
+ $('view').innerHTML=`<div class="box"><h5>Purchase orders</h5>${rows||'<div class="empty">No orders yet. A pilot with KPI ≥ 70 creates one.</div>'}</div><div class="box"><h5>Shared case studies</h5>${cs?`<div class="grid2">${cs}</div>`:'<div class="empty">None yet.</div>'}</div>`;
+}
+function shareCase(oid){const o=S.orders.find(x=>x.id==oid);S.cases.push({oid,title:cOf(o.cid).title,who:sOf(o.sid).name,kpi:o.kpi});S.apps.find(a=>a.id==o.aid).status='scaled';logit('Case study shared with other departments');save();toast('Shared with other departments');orders()}
+
+/* ---------- modal / reset ---------- */
+function openModal(h){$('sheet').innerHTML=h;$('mask').classList.add('show');setTimeout(()=>{const i=$('sheet').querySelector('input,select');if(i)i.focus()},50)}
+function closeModal(){$('mask').classList.remove('show')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function resetData(){S=seed();save();toast('Demo data reset');go('dash')}
+
+/* ---------- start ---------- */
+setTab('dept');
+if(role&&(role==='dept'||sOf(role)))enter();
+</script>
+</body>
+</html>
